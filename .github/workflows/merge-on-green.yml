@@ -227,8 +227,23 @@ jobs:
             echo "$msg" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash \
-            --match-head-commit "$SHA" --subject "$TITLE (#$PR)"
+          # Another PR merging in the same few seconds makes GitHub refuse this one with
+          # "Base branch was modified". Nothing is wrong with the PR, so try again; any
+          # other refusal fails at once. --match-head-commit holds on every try, so a
+          # retry can't merge a commit these checks didn't run on.
+          for try in 1 2 3 4 5; do
+            if out=$(gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash \
+              --match-head-commit "$SHA" --subject "$TITLE (#$PR)" 2>&1); then
+              echo "$out"
+              break
+            fi
+            echo "$out"
+            if [ "$try" = 5 ] || [[ "$out" != *"Base branch was modified"* ]]; then
+              echo "::error::The merge was refused; the message is above."; exit 1
+            fi
+            echo "Another PR merged at the same moment; trying again (attempt $try of 5 refused)."
+            sleep $((try * 3))
+          done
           echo "merged=true" >> "$GITHUB_OUTPUT"
           # For pass-tested. Never fails the step (the merge is done, and a red step here
           # would skip the dispatch): empty just means the main run checks everything.
