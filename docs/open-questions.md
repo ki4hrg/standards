@@ -2,6 +2,13 @@
 
 Undecided. Nothing here is a standard until it moves to `decisions.md`.
 
+## The shared look in apps that nearly match it
+
+The shared token values (2026-12-24) come from apps that already looked alike, but not exactly:
+one has larger corners and slate greys, two differ slightly in the muted text and warning colours.
+Undecided: whether those move to the exact values the next time their styles are touched, or keep
+their small differences. New apps and apps being redesigned use the exact values.
+
 ## Checking a LAN-only app's revision automatically
 
 Today a LAN-only app's deploy is checked by hand (`decisions.md`). The self-hosted runner is on

@@ -288,6 +288,11 @@ converting every view twice is waste.
   palette classes. This can be done screen by screen across several PRs.
   A shadcn/ui app renames its tokens to these, `components/ui` included, with no alias layer
   (mapping in `design.md`).
+- [ ] The shared values, from the template's `globals.css`, with only `accent*` the app's own and not
+  a status hue. A serif or display font goes.
+- [ ] At most five main destinations, no sideways scroll at any width, and the app's main pages open
+  with their answer (`design.md`, Layout and Finding your way). A page that needs restructuring gets
+  a mockup John agrees to first.
 - [ ] Dark mode: system default, a light/dark/system toggle, no flash on load.
 - [ ] The contrast check runs in CI (`check:contrast`, or a test inside `test`).
 - [ ] A full `ui-verbosity-reduction` pass, including casing. Renamed terms are made consistent

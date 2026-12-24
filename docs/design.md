@@ -1,7 +1,21 @@
 # Design
 
-Every app follows the same behavioural rules and uses the same token names. Each app chooses its
-own palette, fonts and personality. Rules here are about how an app behaves, not how it looks.
+Every app looks and behaves like one family: the same greys, type, corners, layout and token
+names. What an app chooses is its accent colour. Someone who knows one app should be able to use
+the next without learning it.
+
+## Look
+
+- **The shared values** are in the Next.js template (`templates/nextjs-app/app/globals.css`):
+  white cards on a cool light grey, one-pixel borders with at most a light shadow, small corners
+  (0.5rem cards, 0.375rem controls). An app copies them and changes only `accent*`.
+- **Type:** a plain sans, the system one by default. No serif or display face, headings included.
+  Page title about 22 to 24px, card title 15 to 18px, body 14 to 16px, nothing below 12px.
+- **The accent means "you can use this" or "you are here":** links, the primary button, the
+  selected item. Not decoration, and not on every icon in a list: when everything is coloured,
+  nothing stands out. It is never green, amber or red, which mean a status.
+- **Colour otherwise means status**, and marks the few rows that need it. If most rows are amber,
+  the state is normal and gets no colour.
 
 ## Copy
 
@@ -50,7 +64,13 @@ pass over the whole app is part of bringing a repo up to standard (migration Pha
   cookies. Without one, an app added to a home screen shows browser bars on every page except the
   one it was added from. A service's admin pages, used by one person in a browser tab, need none
   unless they get installed.
-- **The important thing is high on the screen.** Don't hide critical information behind a tab.
+- **The page answers its question first.** The top of a page holds the few numbers or the progress
+  someone came for (left to pay, 4 of 11 confirmed), then the working content. A record that
+  answers one question ("what does this take?") shows the answer larger than anything else.
+  Setup forms and rarely changed settings go last or on their own page. Don't hide critical
+  information behind a tab.
+- **Problems are collected in one place**, near the top, each with the action that fixes it, and
+  the place disappears when there are none. Not a flag on every row.
 - **Detail pages use two columns** on a wide screen: reference information that rarely changes in
   the narrow column (one third), the working content in the wide one (two thirds). One column on a
   phone, working content first.
@@ -60,6 +80,12 @@ pass over the whole app is part of bringing a repo up to standard (migration Pha
   full empty state (`EmptyState`) only when a page's only list is empty.
 - **No count badges in card headers**, unless the count isn't visible in the card itself (it's
   collapsed or paginated).
+- **One row pattern:** the name, a grey line of detail under or beside it, and one value or status
+  at the right. A list with more facts than that is a table with a column for each, not a line of
+  facts joined by dots. Working lists on a desktop are dense: about 36 to 40px for a one-line row.
+- **Groups have a header**, with its subtotal or range when there is one. Group a list by what the
+  person does next ("Your Move", "Waiting on Them") when that is the question it answers.
+- Two ways of seeing one list (List/Table, Days/Week) are a segmented control above it.
 - Lists: clicking a row opens it; no separate "view" link.
 - **Names wrap, never truncate.** Anything a person typed (an item's or record's name, a label
   they gave) wraps onto further lines in lists, cards, tables and at 360px. No ellipsis, no
@@ -71,6 +97,57 @@ pass over the whole app is part of bringing a repo up to standard (migration Pha
   content. Text the
   app itself writes is kept short enough to fit, so it doesn't need truncating either.
 - Reports and anything printable get a print stylesheet or a print route.
+
+## Finding your way
+
+- **Few destinations:** at most five in the main navigation, on a desktop and in a phone's tab
+  bar. What's left over goes under the destination it belongs to, not into a "More" list of
+  unrelated things.
+- **A record people work inside for a while** (an event, a trip) gets its own sidebar: its sections
+  grouped under short headings, the current section open to list its records (the days of an
+  itinerary). A count there means something needs doing, not how many there are. On a phone the
+  sidebar becomes a menu.
+- **Every record has its own page and address**, with a way back to its parent, so it can be
+  linked, opened from search and returned to.
+- **Navigation never widens the page.** It wraps or folds before the page scrolls sideways, at
+  every width between phone and desktop, not only at those two.
+
+## Entering data
+
+- **Pick, don't type.** A value with a usual set of answers is a select, buttons (a handful of
+  choices), a stepper (a small count) or a yes/no, never a text field. Free text is for names and
+  notes. What was picked can be searched, filtered and counted; what was typed three ways can't.
+- **People can edit the lists they pick from**, in one settings page for all of them, and can add an
+  answer from the field itself. A stored value that has since left the list still shows and
+  survives a save.
+- **Start short, grow on demand.** A form opens with the few fields every record needs, today's date
+  and the usual answers filled in. Everything else is an add button ("Cost", "Checklist"), and a
+  part nobody added takes no space. One kind of record can then hold both a two-field entry and a
+  long project.
+- **Fill it in while doing something else.** A form that needs a record that doesn't exist yet
+  creates it there, rather than sending the person away to make it first.
+- **Suggest what's usual** where a record starts empty, as buttons that add it in one tap.
+
+## Facts and work
+
+Many apps hold two kinds of information, and mixing them makes both hard to find.
+
+- **A fact is true now** and has no date or status: what a filter's size is, how many bales a bed
+  takes. **Work has a date or a status:** a job, an order, a visit.
+- Keep them in separate sections. A record's page shows its facts, then the work done on it as
+  history, with any open work as one line at the top.
+- **Work updates facts when it finishes.** Finishing shows what it would change, already filled in,
+  for a yes. Never silently (a one-off substitute isn't the new answer), and never left for the
+  person to retype. The old value stays in the history.
+
+## Reminders
+
+A reminder shown early, or for something the person remembers anyway, teaches them to ignore all of
+them.
+
+- **Off unless asked for.** A repeating thing records when it usually happens without reminding.
+- **On the day, not weeks ahead.** Earlier only when the person sets a lead time.
+- It carries the action that clears it, and a way to put it off.
 
 ## Actions
 
@@ -88,6 +165,8 @@ pass over the whole app is part of bringing a repo up to standard (migration Pha
   so on. Icon-only buttons carry their label as a tooltip and `aria-label`.
 - **Detail pages load read-only.** An edit button reveals an inline form in place. A dedicated edit
   page only when the form is too complex for inline.
+- **In a long working list, a row opens for editing in a panel beside it** (a sheet on a phone), so
+  the person keeps their place and can step to the next one. Not a form that pushes the list apart.
 - **Creating stays on the page**, rather than navigating away and back: an inline form in the card
   or a modal, whichever suits the app. Be consistent within an app.
 - **Destructive actions confirm inline, in two steps:** the button is replaced in place by "Delete?"
@@ -98,8 +177,9 @@ pass over the whole app is part of bringing a repo up to standard (migration Pha
 
 ## Tokens
 
-Components use these names, never raw palette classes (`bg-white`, `text-gray-500`). Each app sets
-the values in its global stylesheet (Next.js template: `templates/nextjs-app/app/globals.css`).
+Components use these names, never raw palette classes (`bg-white`, `text-gray-500`). The shared
+values are in `templates/nextjs-app/app/globals.css`; an app's global stylesheet copies them and
+sets its own `accent*`, in both themes.
 An app built on shadcn/ui renames its tokens to these, `components/ui` included (Phase 5), and
 edits any component added later with `shadcn add` to these names in the same PR. Map by meaning,
 not by name: shadcn's `background` is `page`, `foreground` is `ink`, `muted-foreground` is
@@ -155,5 +235,5 @@ new screens in both themes and at phone width.
 
 ## Icons and fonts
 
-One icon set per app, used consistently; no emoji as icons. System fonts unless the app's identity
-needs a webfont; load at most two families.
+One icon set per app, used consistently; no emoji as icons. The system font by default; an app may
+load one plain sans webfont instead (Look, above).

@@ -57,6 +57,11 @@ conflicts) and evidence (a file and line, or a command and its output). Cover at
   implementation). These are migration work, not defects.
 - **Design:**
   - tokens or raw palette classes;
+  - the shared token values, with only `accent*` the app's own and not a status hue; no serif or
+    display font;
+  - navigation: more than five main destinations, sections reachable only through a "More" list,
+    any width where the page scrolls sideways;
+  - text fields for values with a usual set of answers, and option lists nobody can edit;
   - dark mode and its toggle. Check where the theme is applied: `index.html` (or the root
     layout) must have a classic `<head>` script, inline or `src` without `defer`, `async` or
     `type="module"`, that sets it before first paint. Applying it from the app bundle flashes
